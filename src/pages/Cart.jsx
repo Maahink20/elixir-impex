@@ -7,7 +7,7 @@ const Cart = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-primary py-12">
+    <div className="min-h-screen bg-primary pt-32 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-bold text-text-main mb-8">Shopping Cart</h1>
         

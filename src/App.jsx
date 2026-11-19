@@ -8,10 +8,14 @@ import ProductDetails from './pages/ProductDetails';
 import Enquiry from './pages/Enquiry';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
+import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<RootLayout />}>
           <Route index element={<Home />} />
@@ -22,6 +26,8 @@ function App() {
           <Route path="enquiry" element={<Enquiry />} />
           <Route path="cart" element={<Cart />} />
           <Route path="checkout" element={<Checkout />} />
+          <Route path="privacy" element={<Privacy />} />
+          <Route path="terms" element={<Terms />} />
         </Route>
       </Routes>
     </BrowserRouter>

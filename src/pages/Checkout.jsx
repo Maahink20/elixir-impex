@@ -23,7 +23,7 @@ const Checkout = () => {
 
   if (cartItems.length === 0) {
     return (
-      <div className="min-h-screen bg-primary flex items-center justify-center">
+      <div className="min-h-screen bg-primary pt-32 flex items-center justify-center">
         <div className="bg-white p-12 rounded-2xl shadow-lg border border-gray-100 text-center max-w-md">
           <h2 className="text-2xl font-bold text-text-main mb-4">Cart is empty</h2>
           <p className="text-text-muted mb-8">Please add items to your cart before checking out.</p>
@@ -88,7 +88,7 @@ const Checkout = () => {
   );
 
   return (
-    <div className="min-h-screen bg-primary py-12">
+    <div className="min-h-screen bg-primary pt-32 pb-12">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-bold text-text-main mb-8 text-center">Secure Checkout</h1>
         
