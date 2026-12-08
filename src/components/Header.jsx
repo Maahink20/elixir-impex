@@ -1,222 +1,128 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ShoppingCart, ClipboardList, Search, Menu, X } from 'lucide-react';
-import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
-/* ─── Nav link definitions ──────────────────────────────────────── */
-const NAV_LINKS = [
-  { label: 'Home',       to: '/'           },
-  { label: 'About',      to: '/about'       },
-  { label: 'Products',   to: '/products'    },
-  { label: 'Categories', to: '/categories'  },
+const NAV_ITEMS = [
+  { label: 'Home',     to: '/' },
+  { label: 'Services', to: '/categories' },
+  { label: 'Products', to: '/products' },
+  { label: 'Contact',  to: '/enquiry' },
 ];
-
-const ACTION_LINKS = [
-  { label: 'Enquiry', to: '/enquiry', icon: ClipboardList },
-  { label: 'Cart',    to: '/cart',    icon: ShoppingCart  },
-];
-
-/* ─── Shared active-link style helper ───────────────────────────── */
-const navLinkClass = ({ isActive }) =>
-  isActive
-    ? 'text-accent font-semibold transition-colors'
-    : 'text-text-main hover:text-accent font-medium transition-colors';
 
 const Header = () => {
-  const { scrollY } = useScroll();
-  const location   = useLocation();
-
-  const [hidden,     setHidden]     = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
 
-  /* ── Hide on scroll-down, reveal on scroll-up ─────────────────── */
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    if (latest > previous && latest > 100) {
-      setHidden(true);
-      setMobileOpen(false); // close drawer when hiding
-    } else {
-      setHidden(false);
-    }
-  });
-
-  /* ── Close mobile menu on route change ────────────────────────── */
+  // Close mobile drawer on route change
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
 
-  /* ── Prevent body scroll when mobile menu is open ─────────────── */
+  // Lock body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
   return (
-    <>
-      {/* ══════════════════════════════════════════════════════════
-          MAIN HEADER BAR
-      ══════════════════════════════════════════════════════════ */}
-      <motion.header
-        variants={{
-          visible: { y: 0 },
-          hidden:  { y: '-100%' },
-        }}
-        animate={hidden ? 'hidden' : 'visible'}
-        transition={{ duration: 0.35, ease: 'easeInOut' }}
-        className="bg-white/95 backdrop-blur-md shadow-sm fixed top-0 w-full z-50 border-b border-gray-100"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-20 items-center">
-
-            {/* ── Logo ─────────────────────────────────────────── */}
-            <div className="flex-shrink-0 flex items-center">
-              <Link to="/" className="flex items-center gap-3">
-                {/* Green square tile with "E" — matches reference exactly */}
-                <div className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-xl leading-none">E</span>
-                </div>
-                <span className="text-2xl font-bold text-text-main tracking-tight">
-                  ELIXIR IMPEX
-                </span>
-              </Link>
+    <header className="sticky top-0 z-50 w-full bg-[#EEEDE7]/95 backdrop-blur-md border-b border-[#183E33]/20 transition-all duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="flex justify-between items-center h-16 sm:h-18">
+          
+          {/* ── Brand Logo (Exact Video Match) ── */}
+          <Link to="/" className="flex items-center gap-3 group">
+            {/* Dark green square with white serif 'E' */}
+            <div className="w-8 h-8 sm:w-9 sm:h-9 bg-[#183E33] rounded-[4px] flex items-center justify-center shadow-xs transition-transform duration-200 group-hover:scale-105">
+              <span className="text-white font-serif font-bold text-lg leading-none">E</span>
             </div>
+            <span className="font-sans font-bold text-base sm:text-lg text-[#183E33] tracking-[0.14em] uppercase">
+              ELIXIR IMPEX
+            </span>
+          </Link>
 
-            {/* ── Desktop Navigation ───────────────────────────── */}
-            <nav className="hidden md:flex items-center space-x-8">
-              {NAV_LINKS.map(({ label, to }) => (
+          {/* ── Desktop Navigation Links ── */}
+          <nav className="hidden md:flex items-center space-x-9">
+            {NAV_ITEMS.map(({ label, to }) => {
+              const isActive = location.pathname === to || (to === '/' && location.pathname === '/');
+              return (
                 <NavLink
-                  key={to}
+                  key={label}
                   to={to}
-                  end={to === '/'}
-                  className={navLinkClass}
+                  className={({ isActive: linkActive }) => {
+                    const active = linkActive || (to === '/' && location.pathname === '/');
+                    return [
+                      'relative py-1 text-sm font-medium tracking-wide transition-colors duration-200',
+                      active ? 'text-[#183E33] font-semibold' : 'text-[#183E33]/80 hover:text-[#183E33]',
+                    ].join(' ');
+                  }}
                 >
-                  {label}
+                  {({ isActive: linkActive }) => {
+                    const active = linkActive || (to === '/' && location.pathname === '/');
+                    return (
+                      <>
+                        <span>{label}</span>
+                        {active && (
+                          <motion.div
+                            layoutId="navUnderline"
+                            className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#183E33]"
+                            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                          />
+                        )}
+                      </>
+                    );
+                  }}
                 </NavLink>
-              ))}
-            </nav>
+              );
+            })}
+          </nav>
 
-            {/* ── Desktop Action Buttons ───────────────────────── */}
-            <div className="hidden md:flex items-center space-x-6">
-              {/* Search */}
-              <button
-                aria-label="Search"
-                className="text-text-main hover:text-accent transition-colors p-1 rounded"
-              >
-                <Search size={20} />
-              </button>
-
-              {/* Enquiry & Cart */}
-              {ACTION_LINKS.map(({ label, to, icon: Icon }) => (
-                <NavLink
-                  key={to}
-                  to={to}
-                  className={({ isActive }) =>
-                    `flex items-center gap-1.5 transition-colors text-sm font-medium ${
-                      isActive ? 'text-accent' : 'text-text-main hover:text-accent'
-                    }`
-                  }
-                >
-                  <Icon size={18} />
-                  <span>{label}</span>
-                </NavLink>
-              ))}
-            </div>
-
-            {/* ── Mobile Hamburger ─────────────────────────────── */}
-            <div className="md:hidden flex items-center">
-              <button
-                onClick={() => setMobileOpen((o) => !o)}
-                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-                aria-expanded={mobileOpen}
-                className="text-text-main hover:text-accent p-2 rounded transition-colors"
-              >
-                {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-              </button>
-            </div>
-
+          {/* ── Mobile Menu Toggle Button ── */}
+          <div className="flex md:hidden items-center">
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="p-2 text-[#183E33] rounded-md hover:bg-[#183E33]/10 transition-colors"
+            >
+              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
           </div>
         </div>
-      </motion.header>
+      </div>
 
-      {/* ══════════════════════════════════════════════════════════
-          MOBILE DRAWER  (slides down beneath the fixed header)
-      ══════════════════════════════════════════════════════════ */}
+      {/* ── Mobile Navigation Drawer ── */}
       <AnimatePresence>
         {mobileOpen && (
-          <>
-            {/* Backdrop */}
-            <motion.div
-              key="mobile-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm md:hidden"
-              onClick={() => setMobileOpen(false)}
-            />
-
-            {/* Drawer panel */}
-            <motion.div
-              key="mobile-drawer"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="fixed top-20 left-0 right-0 z-40 bg-white border-b border-gray-100 shadow-xl md:hidden"
-            >
-              <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-1">
-
-                {/* Nav links */}
-                {NAV_LINKS.map(({ label, to }) => (
-                  <NavLink
-                    key={to}
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
+            className="md:hidden border-t border-[#183E33]/15 bg-[#EEEDE7] overflow-hidden"
+          >
+            <div className="px-6 py-6 space-y-4">
+              {NAV_ITEMS.map(({ label, to }) => {
+                const active = location.pathname === to || (to === '/' && location.pathname === '/');
+                return (
+                  <Link
+                    key={label}
                     to={to}
-                    end={to === '/'}
-                    className={({ isActive }) =>
-                      `px-3 py-3 rounded-lg text-base font-medium transition-colors ${
-                        isActive
-                          ? 'text-accent bg-accent/5'
-                          : 'text-text-main hover:text-accent hover:bg-gray-50'
-                      }`
-                    }
+                    onClick={() => setMobileOpen(false)}
+                    className={[
+                      'block py-2 text-base font-medium transition-colors',
+                      active ? 'text-[#183E33] font-semibold pl-2 border-l-2 border-[#183E33]' : 'text-[#183E33]/80 hover:text-[#183E33]',
+                    ].join(' ')}
                   >
                     {label}
-                  </NavLink>
-                ))}
-
-                {/* Divider */}
-                <div className="my-2 border-t border-gray-100" />
-
-                {/* Action links */}
-                {ACTION_LINKS.map(({ label, to, icon: Icon }) => (
-                  <NavLink
-                    key={to}
-                    to={to}
-                    className={({ isActive }) =>
-                      `px-3 py-3 rounded-lg text-base font-medium flex items-center gap-3 transition-colors ${
-                        isActive
-                          ? 'text-accent bg-accent/5'
-                          : 'text-text-main hover:text-accent hover:bg-gray-50'
-                      }`
-                    }
-                  >
-                    <Icon size={18} />
-                    {label}
-                  </NavLink>
-                ))}
-
-                {/* Search row */}
-                <button className="px-3 py-3 rounded-lg text-base font-medium flex items-center gap-3 text-text-main hover:text-accent hover:bg-gray-50 transition-colors w-full text-left">
-                  <Search size={18} />
-                  Search
-                </button>
-
-              </div>
-            </motion.div>
-          </>
+                  </Link>
+                );
+              })}
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 };
 

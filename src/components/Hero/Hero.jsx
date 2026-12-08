@@ -1,7 +1,9 @@
 import { useRef } from 'react';
 import { useScroll, useReducedMotion } from 'framer-motion';
 import HeroContent from './HeroContent';
-import HeroImage from './HeroImage';
+import HeroMedicineAnimation from './HeroMedicineAnimation';
+// Keep HeroImage available as backup
+// import HeroImage from './HeroImage';
 // HeroScene (3D WebGL) kept available for future re-activation
 // import HeroScene from './HeroScene';
 
@@ -47,9 +49,9 @@ const Hero = () => {
           <HeroContent scrollYProgress={scrollYProgress} reducedMotion={prefersReducedMotion} />
         </div>
 
-        {/* Right: Pharmaceutical bottle & cascade image */}
-        <div className="w-full md:w-1/2 relative z-10 flex items-center justify-center md:justify-end flex-1 md:h-full overflow-visible">
-          <HeroImage scrollYProgress={scrollYProgress} reducedMotion={prefersReducedMotion} />
+        {/* Right: Pharmaceutical bottle & cascade animation */}
+        <div className="w-full md:w-1/2 relative z-10 flex items-start justify-center md:justify-end flex-1 md:h-full overflow-visible">
+          <HeroMedicineAnimation scrollYProgress={scrollYProgress} reducedMotion={prefersReducedMotion} />
         </div>
       </div>
     </section>

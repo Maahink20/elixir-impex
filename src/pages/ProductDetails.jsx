@@ -13,7 +13,7 @@ const ProductDetails = () => {
   const [error, setError] = useState(null);
   
   const { addToCart } = useCart();
-  const { addToEnquiry } = useEnquiry();
+  const { openEnquiryModal } = useEnquiry();
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -32,8 +32,7 @@ const ProductDetails = () => {
   }, [id]);
 
   const handleEnquire = () => {
-    addToEnquiry(product, quantity);
-    alert('Added to Enquiry List');
+    openEnquiryModal(product, quantity || product.moq || 1);
   };
 
   const handleAddToCart = () => {

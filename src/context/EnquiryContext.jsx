@@ -10,6 +10,10 @@ export const EnquiryProvider = ({ children }) => {
     return saved ? JSON.parse(saved) : [];
   });
 
+  const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
+  const [modalProduct, setModalProduct] = useState(null);
+  const [modalAmount, setModalAmount] = useState('');
+
   useEffect(() => {
     localStorage.setItem('elixir_enquiry', JSON.stringify(enquiryItems));
   }, [enquiryItems]);
@@ -18,12 +22,29 @@ export const EnquiryProvider = ({ children }) => {
     setEnquiryItems(prev => {
       const existing = prev.find(item => item.product.id === product.id);
       if (existing) {
-        return prev.map(item => 
+        return prev.map(item =>
           item.product.id === product.id ? { ...item, quantity: item.quantity + quantity } : item
         );
       }
       return [...prev, { product, quantity }];
     });
+  };
+
+  const openEnquiryModal = (product = null, quantity = null) => {
+    if (product) {
+      const qty = quantity || product.moq || 1;
+      addToEnquiry(product, qty);
+      setModalProduct(product);
+      setModalAmount(`${qty} units`);
+    } else {
+      setModalProduct(null);
+      setModalAmount('');
+    }
+    setIsEnquiryModalOpen(true);
+  };
+
+  const closeEnquiryModal = () => {
+    setIsEnquiryModalOpen(false);
   };
 
   const removeFromEnquiry = (productId) => {
@@ -32,7 +53,7 @@ export const EnquiryProvider = ({ children }) => {
 
   const updateEnquiryQuantity = (productId, quantity) => {
     if (quantity <= 0) return removeFromEnquiry(productId);
-    setEnquiryItems(prev => prev.map(item => 
+    setEnquiryItems(prev => prev.map(item =>
       item.product.id === productId ? { ...item, quantity } : item
     ));
   };
@@ -40,7 +61,20 @@ export const EnquiryProvider = ({ children }) => {
   const clearEnquiry = () => setEnquiryItems([]);
 
   return (
-    <EnquiryContext.Provider value={{ enquiryItems, addToEnquiry, removeFromEnquiry, updateEnquiryQuantity, clearEnquiry }}>
+    <EnquiryContext.Provider
+      value={{
+        enquiryItems,
+        addToEnquiry,
+        removeFromEnquiry,
+        updateEnquiryQuantity,
+        clearEnquiry,
+        isEnquiryModalOpen,
+        modalProduct,
+        modalAmount,
+        openEnquiryModal,
+        closeEnquiryModal,
+      }}
+    >
       {children}
     </EnquiryContext.Provider>
   );

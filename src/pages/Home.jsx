@@ -1,254 +1,228 @@
-import { ArrowRight, ShieldCheck, Globe, Activity, Users } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import Hero from '../components/Hero/Hero';
+import { useEffect } from 'react';
+import Lenis from 'lenis';
+import Hero from '../components/Hero';
+import MedicineCatalogue from '../components/MedicineCatalogue';
+import GlobalReachMap from '../components/GlobalReachMap';
 
-/* ─── Static data ────────────────────────────────────────────────── */
-const CATEGORIES = [
-  { name: 'Generic Medicines',  slug: 'generic'     },
-  { name: 'Branded Medicines',  slug: 'branded'     },
-  { name: 'Injectables',        slug: 'injectables' },
-  { name: 'OTC Medicines',      slug: 'otc'         },
+/**
+ * 3 Architectural Offerings Data (Exact Match to Inspiration Video)
+ */
+const OFFERINGS = [
+  {
+    title: 'APIs & Intermediates',
+    description:
+      'High-purity active pharmaceutical ingredients and advanced intermediates manufactured in certified synthesis facilities.',
+    icon: (
+      <svg className="w-10 h-10 text-[#183E33]" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M14 26L26 14C29.3137 10.6863 34.6863 10.6863 38 14C41.3137 17.3137 41.3137 22.6863 38 26L26 38C22.6863 41.3137 17.3137 41.3137 14 38C10.6863 34.6863 10.6863 29.3137 14 26Z" />
+        <line x1="20" y1="20" x2="32" y2="32" />
+        <circle cx="16" cy="34" r="8" />
+        <line x1="10" y1="34" x2="22" y2="34" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Finished Formulations',
+    description:
+      'Complete finished dosage forms including tablets, capsules, injectables, and oral liquids ready for international distribution.',
+    icon: (
+      <svg className="w-10 h-10 text-[#183E33]" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <rect x="16" y="16" width="16" height="24" rx="2" />
+        <path d="M20 16V10H28V16" />
+        <line x1="18" y1="10" x2="30" y2="10" />
+        <line x1="21" y1="26" x2="27" y2="26" />
+        <line x1="24" y1="23" x2="24" y2="29" />
+        <path d="M34 26C38 24 42 27 40 33C36 33 34 30 34 26Z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Phytochemicals & Extracts',
+    description:
+      'Standardized herbal extracts, phytochemicals, and natural therapeutic derivatives adhering to strict pharmacopeial standards.',
+    icon: (
+      <svg className="w-10 h-10 text-[#183E33]" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M24 10V22M24 22L14 38H34L24 22Z" />
+        <path d="M24 14C24 14 18 10 18 6C22 6 24 10 24 10Z" />
+        <circle cx="21" cy="32" r="1.5" />
+        <circle cx="27" cy="34" r="2" />
+        <circle cx="23" cy="27" r="1" />
+      </svg>
+    ),
+  },
 ];
 
-const STATS = [
-  { value: 'XX+',  label: 'Countries Served' },
-  { value: 'XXX+', label: 'Products'         },
-  { value: 'XX+',  label: 'B2B Partners'     },
-  { value: '100%', label: 'Quality Assured'  },
-];
+const Home = () => {
+  // ── Silky-Smooth Inertia Scrolling via Lenis ──
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
 
-const WHY_FEATURES = [
-  {
-    Icon:  ShieldCheck,
-    title: 'Quality Assurance',
-    desc:  'Sourced from WHO-GMP compliant facilities.',
-  },
-  {
-    Icon:  Globe,
-    title: 'Global Reach',
-    desc:  'Seamless international logistics and export expertise.',
-  },
-  {
-    Icon:  Activity,
-    title: 'Product Authenticity',
-    desc:  '100% genuine products with verifiable origins.',
-  },
-  {
-    Icon:  Users,
-    title: 'B2B Partnership',
-    desc:  'Dedicated account managers for wholesale clients.',
-  },
-];
+    const lenis = new Lenis({
+      lerp: 0.08,
+      duration: 1.25,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
+    });
 
-/* ─── Shared scroll-triggered entrance animation ─────────────────── */
-const fadeUp = {
-  initial:     { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0  },
-  viewport:    { once: true, margin: '-72px' },
-  transition:  { duration: 0.55, ease: 'easeOut' },
-};
+    let rafId;
+    function raf(time) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
 
-/* stagger parent — wraps child cards */
-const staggerParent = {
-  hidden:  {},
-  visible: { transition: { staggerChildren: 0.09 } },
-};
-const staggerChild = {
-  hidden:  { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
-};
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
 
-/* ═══════════════════════════════════════════════════════════════════
-   HOME PAGE
-═══════════════════════════════════════════════════════════════════ */
-const Home = () => (
-  <div className="flex flex-col min-h-screen">
+  return (
+    <div className="relative w-full bg-[#EEEDE7] overflow-hidden">
+      
+      {/* ══════════════════════════════════════════════════════════════
+          SECTION 1: HERO SECTION
+      ══════════════════════════════════════════════════════════════ */}
+      <Hero />
 
-    {/* ── 1. HERO — approved in Phase 1, untouched ──────────────── */}
-    <Hero />
-
-    {/* ══════════════════════════════════════════════════════════════
-        2. THERAPEUTIC CATEGORIES  (IMAGE 2 — top half)
-           White background · centred heading · 4-col dark-gradient cards
-    ══════════════════════════════════════════════════════════════ */}
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Section heading */}
-        <motion.div {...fadeUp} className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-text-main mb-3">
-            Therapeutic Categories
-          </h2>
-          <p className="text-text-muted max-w-xl mx-auto leading-relaxed text-sm">
-            Comprehensive range of pharmaceutical formulations catering to diverse
-            medical needs globally.
-          </p>
-        </motion.div>
-
-        {/* 4-column card grid */}
-        <motion.div
-          variants={staggerParent}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
-        >
-          {CATEGORIES.map(({ name, slug }) => (
-            <motion.div key={slug} variants={staggerChild}>
-              <Link
-                to={`/products?category=${slug}`}
-                className="group relative rounded-2xl overflow-hidden aspect-[4/3] flex items-end p-5 block"
-              >
-                {/*
-                  Gradient card background — matches Image 2 exactly:
-                  lighter mid-gray at top, graduating to near-black at bottom.
-                  The name text sits at bottom-left over the dark region.
-                */}
-                <div className="absolute inset-0 bg-gradient-to-b from-[#9a9a9a] to-[#1c1c1c] group-hover:scale-[1.03] transition-transform duration-500 ease-out" />
-
-                {/* Subtle sheen overlay for depth */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                <h3 className="relative z-10 text-white font-bold text-lg leading-tight">
-                  {name}
-                </h3>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* View all categories link */}
-        <motion.div {...fadeUp} className="text-center mt-10">
-          <Link
-            to="/categories"
-            className="text-accent font-semibold hover:underline inline-flex items-center gap-1.5 transition-colors"
-          >
-            View All Categories <ArrowRight size={16} />
-          </Link>
-        </motion.div>
-
-      </div>
-    </section>
-
-    {/* ══════════════════════════════════════════════════════════════
-        3. STATS BAR  (IMAGE 2 — bottom half)
-           Muted lavender bg (#8D7A8F = secondary) · green numbers · 4 cols
-    ══════════════════════════════════════════════════════════════ */}
-    <section className="py-20 bg-secondary">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          variants={staggerParent}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
-        >
-          {STATS.map(({ value, label }) => (
-            <motion.div key={label} variants={staggerChild} className="p-4">
-              {/* Large green number */}
-              <div className="text-5xl md:text-6xl font-bold text-accent-light mb-3 leading-none">
-                {value}
-              </div>
-              {/* Uppercase muted label */}
-              <div className="text-secondary-light font-medium uppercase tracking-widest text-xs mt-2">
-                {label}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-
-    {/* ══════════════════════════════════════════════════════════════
-        4. WHY PARTNER WITH US  (IMAGE 3)
-           Off-white bg (primary #FAF9F9) · 2-col: text left, circle right
-    ══════════════════════════════════════════════════════════════ */}
-    <section className="py-24 bg-primary">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-
-          {/* ── Left column — heading + feature list ─────────────── */}
-          <motion.div {...fadeUp}>
-            <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-5">
-              Why Partner With Us?
+      {/* ══════════════════════════════════════════════════════════════
+          SECTION 2: 50/50 SPLIT VALUE PROPOSITION BANNER
+      ══════════════════════════════════════════════════════════════ */}
+      <section className="w-full border-b border-[#183E33]/20 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 w-full">
+          
+          {/* Left Block: Deep Forest Green (#183E33) */}
+          <div className="bg-[#183E33] text-white p-10 sm:p-14 lg:p-18 xl:p-22 flex flex-col justify-center">
+            <span className="text-xs uppercase tracking-[0.22em] text-white/75 font-semibold">
+              GLOBAL DISTRIBUTION
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal mt-4 text-white leading-[1.18] tracking-tight">
+              Seamless Export Solutions
             </h2>
-            <p className="text-text-muted mb-10 leading-relaxed">
-              We are committed to delivering excellence in every shipment. Our
-              robust supply chain and stringent quality checks make us the preferred
-              partner for global pharmaceutical needs.
-            </p>
+          </div>
 
-            <ul className="space-y-7">
-              {WHY_FEATURES.map(({ Icon, title, desc }) => (
-                <li key={title} className="flex items-start gap-4">
-                  {/* Icon — accent green, matches Image 3 */}
-                  <div className="mt-0.5 shrink-0">
-                    <Icon size={20} className="text-accent" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-text-main text-base mb-0.5">
-                      {title}
-                    </h4>
-                    <p className="text-text-muted text-sm leading-relaxed">
-                      {desc}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* ── Right column — circle graphic ─────────────────────── */}
-          <motion.div
-            {...fadeUp}
-            className="flex items-center justify-center"
-          >
-            {/*
-              Circular graphic — Image 3 reference:
-              • Outer ring: thick, gray gradient (light → dark, top to bottom)
-              • Inner: white circle, centred
-              • Centre badge: purple shield-check icon + "PREMIUM QUALITY" text
-
-              Technique: outer container has the ring bg-gradient + rounded-full + padding.
-              The inner div fills the padding hole with bg-white to create the ring effect.
-            */}
-            <div className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96">
-              {/* Ring layer */}
-              <div
-                className="absolute inset-0 rounded-full p-10"
-                style={{
-                  background: 'linear-gradient(160deg, #d4d4d4 0%, #b0b0b0 40%, #868686 100%)',
-                  boxShadow: 'inset 0 2px 12px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.08)',
-                }}
-              >
-                {/* Inner white circle */}
-                <div className="w-full h-full rounded-full bg-white shadow-md flex items-center justify-center">
-                  {/* Badge content — matches Image 3 centre */}
-                  <div className="text-center select-none px-4">
-                    <ShieldCheck
-                      size={44}
-                      strokeWidth={1.5}
-                      className="mx-auto mb-3"
-                      style={{ color: '#8D7A8F', opacity: 0.65 }}
-                    />
-                    <p
-                      className="font-semibold uppercase tracking-widest text-xs"
-                      style={{ color: '#8D7A8F', opacity: 0.65 }}
-                    >
-                      Premium Quality
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+          {/* Right Block: Warm Cream (#EEEDE7) */}
+          <div className="bg-[#EEEDE7] text-[#183E33] p-10 sm:p-14 lg:p-18 xl:p-22 flex flex-col justify-center border-t md:border-t-0 md:border-l border-[#183E33]/20">
+            <span className="text-xs uppercase tracking-[0.22em] text-[#183E33]/70 font-semibold">
+              QUALITY ASSURED
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-normal mt-4 text-[#183E33] leading-[1.18] tracking-tight">
+              WHO-GMP Certified Facilities
+            </h2>
+          </div>
 
         </div>
-      </div>
-    </section>
+      </section>
 
-  </div>
-);
+      {/* ══════════════════════════════════════════════════════════════
+          SECTION 3: 3-COLUMN ARCHITECTURAL OFFERINGS GRID
+      ══════════════════════════════════════════════════════════════ */}
+      <section className="w-full bg-[#EEEDE7] border-b border-[#183E33]/20 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
+          
+          {/* Framed 3-column architectural border grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 border border-[#183E33]/25 bg-white/40 divide-y md:divide-y-0 md:divide-x divide-[#183E33]/25 shadow-xs">
+            {OFFERINGS.map(({ title, description, icon }) => (
+              <div
+                key={title}
+                className="p-8 sm:p-10 lg:p-12 flex flex-col justify-between space-y-8 hover:bg-white/70 transition-colors duration-300"
+              >
+                <div>
+                  <h3 className="font-serif text-2xl sm:text-[26px] text-[#183E33] font-normal leading-snug">
+                    {title}
+                  </h3>
+                  
+                  <div className="my-6">
+                    {icon}
+                  </div>
+                </div>
+
+                <p className="text-sm sm:text-[15px] leading-relaxed text-[#183E33]/80 font-normal">
+                  {description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════════
+          SECTION 3.5: MEDICINE CATALOGUE (ABOVE GLOBAL REACH)
+      ══════════════════════════════════════════════════════════════ */}
+      <MedicineCatalogue />
+
+      {/* ══════════════════════════════════════════════════════════════
+          SECTION 4: "OUR GLOBAL REACH" DARK FOREST GREEN SECTION
+      ══════════════════════════════════════════════════════════════ */}
+      <section className="w-full bg-[#183E33] text-white py-16 lg:py-24 relative z-10 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          
+          {/* Top-Left Uppercase Serif Heading */}
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#EEEDE7] tracking-[0.04em] uppercase font-normal mb-8 lg:mb-12">
+            OUR GLOBAL REACH
+          </h2>
+
+          {/* 2-Column Grid: Map on Left (65%), High-Impact Stats on Right (35%) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative">
+            
+            {/* World Map with Trade Arcs from India */}
+            <div className="lg:col-span-8 w-full">
+              <GlobalReachMap />
+            </div>
+
+            {/* Stacked Stats Column with Concentric Radar Background */}
+            <div className="lg:col-span-4 flex flex-col justify-center space-y-10 lg:space-y-14 lg:pl-6 relative">
+              
+              {/* Concentric orbital radar circles (Video Match) */}
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[340px] h-[340px] pointer-events-none select-none opacity-20">
+                <svg viewBox="0 0 300 300" className="w-full h-full" fill="none" stroke="#7E9B87">
+                  <circle cx="150" cy="150" r="60" strokeWidth="0.8" strokeDasharray="3 4" />
+                  <circle cx="150" cy="150" r="100" strokeWidth="0.8" />
+                  <circle cx="150" cy="150" r="140" strokeWidth="0.8" strokeDasharray="5 5" />
+                  <line x1="150" y1="10" x2="150" y2="290" strokeWidth="0.5" />
+                  <line x1="10" y1="150" x2="290" y2="150" strokeWidth="0.5" />
+                </svg>
+              </div>
+
+              {/* Stat 1 */}
+              <div className="border-l-2 border-[#7E9B87]/40 pl-6 relative z-10">
+                <div className="font-serif text-5xl sm:text-6xl lg:text-[72px] text-white font-normal leading-none tracking-tight">
+                  50+
+                </div>
+                <div className="text-sm sm:text-base uppercase tracking-[0.16em] text-[#7E9B87] mt-3 font-medium">
+                  Countries Served
+                </div>
+              </div>
+
+              {/* Stat 2 */}
+              <div className="border-l-2 border-[#7E9B87]/40 pl-6 relative z-10">
+                <div className="font-serif text-5xl sm:text-6xl lg:text-[72px] text-white font-normal leading-none tracking-tight">
+                  100%
+                </div>
+                <div className="text-sm sm:text-base uppercase tracking-[0.16em] text-[#7E9B87] mt-3 font-medium">
+                  Quality Guaranteed
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* 4-point sparkle icon at bottom right of section */}
+          <div className="absolute bottom-6 right-6 lg:bottom-10 lg:right-10 text-[#7E9B87]/30 pointer-events-none select-none">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0L14 9.5L24 12L14 14.5L12 24L10 14.5L12 0Z" />
+            </svg>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  );
+};
 
 export default Home;

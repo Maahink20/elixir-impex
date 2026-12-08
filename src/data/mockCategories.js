@@ -1,4 +1,36 @@
 export const mockCategories = [
+  {
+    id: 'cat-medicine',
+    name: 'Medicine',
+    slug: 'medicine',
+    subtitle: 'Essential Solid Dosages',
+    description: 'WHO-GMP certified tablets and solid oral dosage formulations for global therapeutic supply.',
+    image: '/catalogue/medicine.jpg',
+  },
+  {
+    id: 'cat-capsule',
+    name: 'Capsule',
+    slug: 'capsule',
+    subtitle: 'Gelatin & Cellulose Care',
+    description: 'Precision two-piece hard gelatin, HPMC vegetarian, and liquid-filled softgel capsules.',
+    image: '/catalogue/capsule.jpg',
+  },
+  {
+    id: 'cat-injection',
+    name: 'Injection',
+    slug: 'injection',
+    subtitle: 'Sterile Parenteral Solutions',
+    description: 'Aseptic liquid vials and lyophilized sterile parenteral injectables for hospital care.',
+    image: '/catalogue/injection.jpg',
+  },
+  {
+    id: 'cat-ayurvedic',
+    name: 'Ayurvedic',
+    slug: 'ayurvedic',
+    subtitle: 'Natural Botanical Formulations',
+    description: 'Standardized herbal extracts, phytochemicals, and classical botanical preparations.',
+    image: '/catalogue/ayurvedic.jpg',
+  },
   { id: 'cat-1', name: 'Generic Medicines', slug: 'generic-medicines', description: 'High-quality generic alternatives to branded medications.' },
   { id: 'cat-2', name: 'Branded Medicines', slug: 'branded-medicines', description: 'Original branded pharmaceutical products.' },
   { id: 'cat-3', name: 'Pharmaceutical Formulations', slug: 'pharmaceutical-formulations', description: 'Complex formulations for specific therapeutic needs.' },
@@ -6,5 +38,5 @@ export const mockCategories = [
   { id: 'cat-5', name: 'Tablets', slug: 'tablets', description: 'Solid oral dosage forms.' },
   { id: 'cat-6', name: 'Capsules', slug: 'capsules', description: 'Solid encapsulated dosage forms.' },
   { id: 'cat-7', name: 'Syrups', slug: 'syrups', description: 'Liquid oral dosage forms.' },
-  { id: 'cat-8', name: 'Injectables', slug: 'injectables', description: 'Sterile solutions for injection.' }
+  { id: 'cat-8', name: 'Injectables', slug: 'injectables', description: 'Sterile solutions for injection.' },
 ];

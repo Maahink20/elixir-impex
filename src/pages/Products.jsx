@@ -31,11 +31,12 @@ const Products = () => {
         }
         
         if (selectedCategory) {
-          // If filtering by slug, find category ID first
           const cat = cats.find(c => c.slug === selectedCategory);
-          if (cat) {
-            prods = prods.filter(p => p.categoryId === cat.id);
-          }
+          prods = prods.filter(
+            (p) =>
+              p.catalogueGroup === selectedCategory ||
+              (cat && p.categoryId === cat.id)
+          );
         }
         
         setProducts(prods);

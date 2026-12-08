@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { ShoppingCart, FileText, ArrowRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useEnquiry } from '../context/EnquiryContext';
 
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
+  const { openEnquiryModal } = useEnquiry();
   return (
     <div className="group bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full">
       <div className="relative aspect-[4/3] bg-primary-dark overflow-hidden flex items-center justify-center p-4">
@@ -25,9 +27,13 @@ const ProductCard = ({ product }) => {
           <Link to={`/product/${product.id}`} className="bg-white text-text-main hover:text-accent font-bold py-2 px-4 rounded-lg flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 w-3/4 justify-center">
             View Details <ArrowRight size={16} />
           </Link>
-          <Link to={`/enquiry?product=${product.id}`} className="bg-accent text-white hover:bg-accent/90 font-bold py-2 px-4 rounded-lg flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 delay-75 w-3/4 justify-center">
-            <FileText size={16} /> Request Quote
-          </Link>
+          <button
+            type="button"
+            onClick={() => openEnquiryModal(product, product.moq || 1)}
+            className="bg-accent text-white hover:bg-accent/90 font-bold py-2 px-4 rounded-lg flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 delay-75 w-3/4 justify-center cursor-pointer"
+          >
+            <FileText size={16} aria-hidden="true" /> Request Quote
+          </button>
         </div>
       </div>
       
@@ -42,9 +48,13 @@ const ProductCard = ({ product }) => {
         </div>
         
         <div className="flex gap-2">
-          <Link to={`/enquiry?product=${product.id}`} className="flex-1 bg-primary text-text-main hover:bg-primary-dark font-medium py-2 rounded text-center transition-colors border border-gray-200">
+          <button
+            type="button"
+            onClick={() => openEnquiryModal(product, product.moq || 1)}
+            className="flex-1 bg-primary text-text-main hover:bg-primary-dark font-medium py-2 rounded text-center transition-colors border border-gray-200 cursor-pointer"
+          >
             Enquire
-          </Link>
+          </button>
           <button
             onClick={() => addToCart(product, 1)}
             className="flex-none bg-accent hover:bg-accent/90 text-white p-2 rounded transition-colors"
