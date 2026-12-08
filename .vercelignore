@@ -1,0 +1,8 @@
+node_modules
+.git
+.npm-cache
+.vercel
+dist
+elixir-impex.zip
+reference-*
+.agents

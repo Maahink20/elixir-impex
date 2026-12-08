@@ -2,6 +2,9 @@
 node_modules/
 .npm-cache/
 
+# Vercel
+.vercel/
+
 # Build output
 dist/
 dist-ssr/
